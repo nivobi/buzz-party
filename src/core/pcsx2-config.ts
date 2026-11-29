@@ -44,10 +44,11 @@ function set(sections: Section[], name: string, key: string, value: string): voi
 
 /** Lines a PS2 game draws, about; the multiplier brings that up to the TV's height. */
 const PS2_LINES = 448;
-/** 4K. 3x on a 1080p TV used ~20 % of the console's GTX 960 (2026-11-08). */
-const MAX_UPSCALE = 5;
+/** 1080p. 3x on a 1080p TV used ~20 % of the console's GTX 960 (2026-11-08), but
+ * 5x on a 4K TV went slow-motion in a Jungle Party minigame (2026-11-29, #23). */
+const MAX_UPSCALE = 3;
 
-/** PCSX2's upscale multiplier for a TV this many pixels high (1080p 3x, 1440p 4x, 4K 5x). */
+/** PCSX2's upscale multiplier for a TV this many pixels high (720p 2x, 1080p and up 3x). */
 export function upscaleFor(tvHeightPx: number | undefined): number {
   if (!tvHeightPx || !(tvHeightPx > 0)) return 3;
   return Math.min(MAX_UPSCALE, Math.max(1, Math.ceil(tvHeightPx / PS2_LINES)));

@@ -17,6 +17,12 @@ All notable changes to Buzz Party. The format follows
 - **Electron 45** (from 44), plus updated electron-builder, vitest and `ws`.
   Checked on the console box with a full game round.
 
+### Fixed
+
+- **Upscaling is capped at 3x** (was up to 5x on a 4K TV). 5x made a Buzz!
+  Junior Jungle Party minigame run in slow motion on the console's GTX 960
+  (#23); 3x still looks sharp on 4K.
+
 ## [1.0.0] - 2026-11-08
 
 The first release: phones as Buzz! buzzers for the PS2 Buzz! games, on macOS
