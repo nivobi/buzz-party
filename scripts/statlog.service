@@ -1,0 +1,18 @@
+# Always-on performance log for the Linux console: while a game runs, writes
+# PCSX2 thread CPU, GPU and temperature rows to ~/BuzzParty/stats/stats-YYYY-MM-DD.csv
+# (kept 14 days). Install as the console user:
+#   mkdir -p ~/.config/systemd/user
+#   cp scripts/statlog.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now statlog
+# The unit expects the repo at ~/buzz-party-src; change ExecStart if it is elsewhere.
+[Unit]
+Description=Buzz Party performance log (PCSX2 threads, GPU, temps)
+
+[Service]
+ExecStart=%h/buzz-party-src/scripts/statlog.sh --daily %h/BuzzParty/stats
+Restart=on-failure
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=default.target
