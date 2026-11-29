@@ -42,7 +42,7 @@ picker shows the cover art, which is downloaded for you.
 3. Button presses from the phones are sent over a WebSocket and turned into
    key presses for PCSX2, so the buzzers work like the real controllers.
 4. The red buzzer starts the selected game. PCSX2 draws it at the TV's
-   resolution (3x on a 1080p TV, up to 5x on 4K) with VSync on, so text stays
+   resolution (3x on a 1080p TV, also 3x on 4K) with VSync on, so text stays
    sharp. "Back to games" in the phone menu returns to the picker.
 
 ## What you need
